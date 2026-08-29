@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ComptaGest V1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>ComptaGest</h1>
+      <p>Gestion comptable simplifiée</p>
+    </div>
+    <span class="badge">V1</span>
+  </header>
+
+  <main class="container">
+    <section class="cards">
+      <article class="card"><span>Recettes</span><strong id="totalIncome">0 F</strong></article>
+      <article class="card"><span>Dépenses</span><strong id="totalExpense">0 F</strong></article>
+      <article class="card"><span>Solde</span><strong id="balance">0 F</strong></article>
+      <article class="card"><span>Transactions</span><strong id="transactionCount">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Ajouter une opération</h2>
+        <select id="type">
+          <option value="income">Recette</option>
+          <option value="expense">Dépense</option>
+        </select>
+      </div>
+      <form id="transactionForm">
+        <input id="label" placeholder="Description" required>
+        <input id="amount" type="number" min="0" step="1" placeholder="Montant (F CFP)" required>
+        <input id="date" type="date" required>
+        <input id="category" placeholder="Catégorie (ex. ventes, salaires)" required>
+        <button type="submit">Ajouter</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Historique</h2>
+        <button id="clearAll" class="danger">Tout effacer</button>
+      </div>
+      <div id="empty" class="empty">Aucune opération pour le moment.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Catégorie</th><th>Montant</th><th></th></tr></thead>
+          <tbody id="transactions"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Assistant ComptaGest</h2>
+      <p class="muted">Pose une question simple sur les données enregistrées.</p>
+      <div class="assistant">
+        <input id="question" placeholder="Ex. Combien ai-je dépensé ?">
+        <button id="ask">Analyser</button>
+      </div>
+      <div id="answer" class="answer">Je suis prêt à analyser tes données.</div>
+    </section>
+  </main>
+
+  <footer>ComptaGest V1 — prototype local</footer>
+  <script src="app.js"></script>
+</body>
+</html>
